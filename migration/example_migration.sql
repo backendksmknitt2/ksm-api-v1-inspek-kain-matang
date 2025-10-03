@@ -1,0 +1,3 @@
+INSERT INTO `tbl_group_field_dinamis` (`id`, `group_name`, `group_alias`, `aplikasi`, `idx`) VALUES (1, 'data_benang', 'Data Benang', 'SORTIR_BENANG', 0);
+INSERT INTO `tbl_group_field_dinamis` (`id`, `group_name`, `group_alias`, `aplikasi`, `idx`) VALUES (2, 'bersih_benang', 'Kebersihan Benang', 'SORTIR_BENANG', 1);
+INSERT INTO `tbl_group_field_dinamis` (`id`, `group_name`, `group_alias`, `aplikasi`, `idx`) VALUES (3, 'kondisi_fisik_benang', 'Kondisi Fisik Benang', 'SORTIR_BENANG', 2);

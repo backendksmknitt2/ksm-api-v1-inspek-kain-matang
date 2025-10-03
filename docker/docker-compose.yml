@@ -1,0 +1,24 @@
+# Docker Compose with NestJS
+version: '3.3'
+services:
+  project-management:
+    build:
+      context: ./../
+    container_name: 'ksm-api-v1-project-management-dev'
+    image: ksm/api-v1-project-management:v1
+    env_file: ./../config/env/.env
+    labels:
+      io.portainer.accesscontrol.teams: ksm-backend
+    networks:
+      - backend
+    expose:
+      - '4035'
+    ports:
+      - '4035:4035'
+    restart: always
+    environment:
+      - TZ=Asia/Jakarta
+networks:
+  backend:
+    name: ksm_ms_networks
+    external: true

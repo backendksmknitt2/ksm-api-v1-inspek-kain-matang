@@ -1,0 +1,54 @@
+name: Send message to trigger deployment
+
+on:
+  push:
+    branches:
+      - staging/*
+      - release/*
+
+env:
+  PROJECT_NAME: api-ksm-v1m-forklift-benang-kain
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Extract branch name
+        if: github.event_name != 'pull_request'
+        shell: bash
+        run: echo "::set-env name=BRANCH_RELEASE_NAME::$(echo ${GITHUB_REF#refs/heads/})"
+        id: extract_branch
+        env:
+          ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+
+      - name: Set project name based on branch name
+        if: ${{ !contains(env.BRANCH_RELEASE_NAME, 'release/') }}
+        shell: bash
+        run: echo "::set-env name=PROJECT_NAME::${{ env.PROJECT_NAME }}-dev"
+        id: project_name_with_branch
+        env:
+          ACTIONS_ALLOW_UNSECURE_COMMANDS: 'true'
+
+      - name: Publish message to RabbitMQ
+        uses: knittotextile/rabbitmq-publish-message@v0
+        with:
+          app_id: remote-build
+          rabbitmq_host: ${{ secrets.RABBITMQ_HOST }}
+          rabbitmq_username: ${{ secrets.RABBITMQ_USER }}
+          rabbitmq_password: ${{ secrets.RABBITMQ_PASS }}
+          queue_name: jenkins-build-trigger-ksm
+          message: >
+            {
+              "project": "${{ env.PROJECT_NAME }}",
+              "token": "${{ secrets.JENKINS_RABBITMQ_TOKEN_TEST }}",
+              "parameter": [
+               {
+                  "name": "BRANCH_NAME",
+                  "value": "${{ env.BRANCH_RELEASE_NAME }}"
+                },
+                {
+                  "name": "REPO_NAME",
+                  "value": "${{ github.event.repository.name }}"
+                }
+              ]
+            }

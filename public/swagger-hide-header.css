@@ -1,0 +1,111 @@
+/* Hide Swagger logo/topbar */
+.swagger-ui .topbar {
+  display: none !important;
+}
+
+/* Hide Authorize button */
+.swagger-ui .auth-wrapper {
+  display: none !important;
+}
+
+/* Hide title, version, OAS badge, and description */
+.swagger-ui .info {
+  display: none !important;
+}
+
+.swagger-ui .scheme-container {
+  padding: 0 !important;
+  margin: 0 !important;
+  min-height: 0 !important;
+  height: 0 !important;
+}
+
+.swagger-ui td > div > pre.microlight > span.headerline {
+  display: none !important;
+}
+
+/* Hide Curl command section */
+.swagger-ui .curl-command {
+  display: none !important;
+}
+
+.swagger-ui .models {
+  display: none !important;
+}
+
+/* ======== Modern Styling for Swagger Model Property Table ======== */
+
+.swagger-ui .model-box .property-row:hover {
+  background: #edf4fb;
+  box-shadow: 0 3px 10px #e3eaf3;
+}
+
+/* Kolom nama property */
+.swagger-ui .model-box td {
+  vertical-align: top !important;
+  font-size: 1.5em !important;
+  font-family: 'Inter', 'Segoe UI', Arial, sans-serif !important;
+}
+
+/* Nama property dan star */
+.swagger-ui .model-box td:first-child {
+  color: #106ba3;
+  padding-right: 8px !important;
+  font-size: 1.2em !important;
+}
+
+.swagger-ui .model-box .star {
+  color: #e01e37 !important;
+  margin-left: 4px;
+  font-size: 1em !important;
+  vertical-align: middle;
+}
+
+/* Type (number/string) */
+.swagger-ui .model-box .prop-type {
+  color: #37788d !important;
+  font-size: 1.2em !important;
+  font-family: 'Fira Mono', 'Menlo', monospace !important;
+  background: #e5eef8 !important;
+  padding: 2px 8px;
+  border-radius: 5px;
+  margin-right: 6px;
+  margin-bottom: 2px;
+}
+
+/* Example value */
+.swagger-ui .model-box .property.primitive {
+  color: #26a76e !important;
+  font-family: 'Fira Mono', 'Consolas', monospace !important;
+  display: inline-block;
+  font-size: 1.2em !important;
+}
+
+/* Description */
+.swagger-ui .model-box .renderedMarkdown,
+.swagger-ui .model-box .property-description {
+  color: #555e6b !important;
+  font-size: 0.98em !important;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  font-style: italic;
+}
+
+/* General model box padding/spacing */
+.swagger-ui .model-box {
+  padding: 18px 10px 14px 10px !important;
+  margin-bottom: 22px;
+  border-radius: 12px !important;
+  border: 1.5px solid #e9eef2 !important;
+  background: #fcfdff !important;
+  box-shadow: 0 2px 10px 0 #f7fafd;
+}
+
+/* Optional: adjust description font on parent level */
+.swagger-ui .model-box .model-description {
+  color: #818b98 !important;
+  font-size: 1.01em !important;
+  margin-bottom: 6px;
+}
+/* ======== END Modern Swagger UI Schema Table ======== */
+
